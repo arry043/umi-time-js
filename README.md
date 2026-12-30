@@ -117,6 +117,18 @@ const { altitude, azimuth } = umi.solarPosition;
 console.log(altitude, azimuth); // solar altitude and azimuth, in degrees
 ```
 
+The lower-level solar geometry utilities are also exported, if you want the individual steps:
+
+```ts
+import { utUmiFromDate, getHourAngle, solarAltitude } from "umi-time";
+
+const date = new Date(Date.UTC(2026, 5, 21, 12, 0, 0));
+const utUmi = utUmiFromDate(date); // 270
+const hourAngle = getHourAngle(utUmi, -120.6435, 0); // Pismo Beach, CA longitude, equation of time 0 minutes
+const altitude = solarAltitude(35.1387, 23.44, hourAngle); // latitude, declination, hour angle
+console.log(altitude); // solar altitude, in degrees
+```
+
 ### Project Structure
 
 ```text
